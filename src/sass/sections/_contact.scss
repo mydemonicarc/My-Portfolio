@@ -1,0 +1,294 @@
+#contact {
+  position: relative;
+  overflow: hidden;
+  padding: 10rem 0 5.6rem;
+  color: $text-light;
+  // Soft green patches so the glass cards have something to blur
+  background: radial-gradient(
+      50% 55% at 12% 8%,
+      rgba($secondary-color, 0.3),
+      transparent 70%
+    ),
+    radial-gradient(
+      45% 50% at 88% 58%,
+      rgba($primary-color, 0.14),
+      transparent 70%
+    ),
+    $bg-color;
+
+  @include respond(tab-land) {
+    padding: 8rem 0 6rem;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+  }
+
+  .contact-wrapper {
+    margin-top: 0;
+    padding: 0 2rem;
+    backface-visibility: hidden;
+
+    &__text {
+      max-width: 60rem;
+      margin: 0 auto 4.8rem;
+      font-size: 1.8rem;
+      color: rgba($text-light, 0.8);
+
+      @include respond(phone) {
+        font-size: 1.6rem;
+      }
+    }
+  }
+}
+
+// Frosted glass form + bottom logo rail layout
+.contact-layout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3.2rem;
+  max-width: 68rem;
+  margin: 0 auto;
+}
+
+.contact-rail {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.6rem;
+  position: relative;
+  z-index: 3;
+}
+
+.contact-logo {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 5.4rem;
+  height: 5.4rem;
+  padding: 0;
+  border-radius: 1.6rem;
+  color: $primary-color;
+  background: rgba($card-color, 0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba($white-color, 0.12);
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.3s ease, border-color 0.3s ease,
+    box-shadow 0.3s ease, background 0.3s ease, color 0.3s ease;
+
+  i {
+    font-size: 2.2rem;
+  }
+
+  &--info {
+    cursor: default;
+  }
+
+  &:hover,
+  &:focus-visible {
+    outline: none;
+    color: $text-light;
+    transform: translateY(-3px);
+    background: rgba($card-color, 0.8);
+    border-color: rgba($primary-color, 0.6);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4),
+      0 0 22px rgba($primary-color, 0.2);
+
+    .contact-logo__tooltip {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  }
+
+  &.is-copied {
+    background: $primary-color;
+    color: $bg-color;
+    border-color: $primary-color;
+
+    .contact-logo__tooltip {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  }
+
+  &__tooltip {
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 1rem);
+    transform: translateX(-50%) translateY(4px);
+    padding: 0.6rem 1.2rem;
+    border-radius: 1rem;
+    background: rgba($bg-color, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba($primary-color, 0.35);
+    color: $text-light;
+    font-size: 1.3rem;
+    font-weight: 600;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    z-index: 10;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+}
+
+// Glass stage with ambient blur glow underneath
+.contact-stage {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+}
+
+.contact-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(65px);
+  pointer-events: none;
+  z-index: 0;
+
+  &--one {
+    width: 28rem;
+    height: 28rem;
+    top: -4rem;
+    left: -3rem;
+    background: rgba($primary-color, 0.28);
+  }
+
+  &--two {
+    width: 30rem;
+    height: 30rem;
+    bottom: -5rem;
+    right: -4rem;
+    background: rgba($secondary-color, 0.4);
+  }
+}
+
+// Message form
+.contact-form-wrap {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  margin: 0 auto;
+  padding: 3.6rem;
+  text-align: left;
+  border-radius: 2.4rem;
+  background: rgba($card-color, 0.45);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba($white-color, 0.14);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba($white-color, 0.14);
+
+  @include respond(phone) {
+    padding: 2.4rem 1.6rem;
+  }
+
+  &__title {
+    margin: 0 0 2.8rem;
+    text-align: center;
+    font-size: $mid-font-size;
+    font-weight: 700;
+
+    @include respond(phone) {
+      font-size: 2rem;
+    }
+  }
+}
+
+.contact-form {
+  &__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+
+    @include respond(phone) {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+  }
+
+  label {
+    display: block;
+    margin-bottom: 0.6rem;
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: 0.08rem;
+    text-transform: uppercase;
+    color: rgba($text-light, 0.75);
+  }
+
+  input,
+  textarea {
+    width: 100%;
+    margin-bottom: 2rem;
+    padding: 1.2rem 1.6rem;
+    border-radius: 1.2rem;
+    border: 1px solid $border-color;
+    background: rgba($bg-color, 0.7);
+    color: $text-light;
+    font-family: inherit;
+    font-size: 1.5rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+
+    &::placeholder {
+      color: rgba($text-light, 0.4);
+    }
+
+    &:focus {
+      outline: none;
+      border-color: $primary-color;
+      box-shadow: 0 0 0 3px rgba($primary-color, 0.2);
+    }
+  }
+
+  textarea {
+    min-height: 14rem;
+    resize: vertical;
+  }
+
+  &__submit {
+    display: block;
+    margin: 0.4rem auto 0;
+    padding: 1.2rem 3.6rem;
+    border: 0;
+    border-radius: 3rem;
+    background: $primary-color;
+    color: $bg-color;
+    font-family: inherit;
+    font-size: 1.6rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba($primary-color, 0.35);
+    }
+  }
+
+  &__note {
+    margin: 1.6rem 0 0;
+    text-align: center;
+    font-size: 1.3rem;
+    color: rgba($text-light, 0.6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-logo,
+  .contact-logo__tooltip,
+  .contact-form input,
+  .contact-form textarea,
+  .contact-form__submit {
+    transition: none;
+  }
+}

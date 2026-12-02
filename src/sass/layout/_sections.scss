@@ -1,0 +1,225 @@
+// Section
+section {
+  padding: 5rem 0rem;
+  scroll-margin-top: 9rem;
+
+  @include respond(phone) {
+    border: none;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+
+// Scroll progress bar
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  z-index: 200;
+  background: linear-gradient(90deg, $secondary-color, $primary-color);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+// Floating glass navbar
+.site-nav {
+  position: fixed;
+  top: 1.6rem;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  z-index: 100;
+  width: calc(100% - 3.2rem);
+  max-width: 82rem;
+  border-radius: 5rem;
+  background: rgba($card-color, 0.35);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  border: 1px solid rgba($white-color, 0.14);
+  box-shadow: 0 10px 34px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba($white-color, 0.12);
+
+  &__inner {
+    padding: 0 2.8rem;
+    height: 5.6rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    @include respond(phone) {
+      padding: 0 1.8rem;
+      height: 5rem;
+    }
+  }
+
+  &__logo {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: $primary-color;
+    transition: all 0.3s ease;
+
+    &:hover {
+      color: $text-light;
+    }
+  }
+
+  // Hamburger button (phones only)
+  &__toggle {
+    display: none;
+    background: none;
+    border: 0;
+    padding: 0.6rem 1rem;
+    font-size: 2.4rem;
+    line-height: 1;
+    color: $text-light;
+    cursor: pointer;
+    transition: color 0.3s ease;
+
+    &:hover {
+      color: $primary-color;
+    }
+
+    @include respond(phone) {
+      display: block;
+    }
+  }
+
+  &__links {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      margin: 0;
+      padding: 0;
+    }
+
+    a {
+      display: inline-block;
+      white-space: nowrap;
+      padding: 0.7rem 1.6rem;
+      border-radius: 3rem;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: $text-light;
+      text-transform: uppercase;
+      letter-spacing: 0.1rem;
+      transition: all 0.3s ease;
+
+      &:hover,
+      &.is-active {
+        background: rgba($primary-color, 0.16);
+        color: $primary-color;
+      }
+    }
+
+    // Phone: links collapse into a dropdown panel
+    @include respond(phone) {
+      display: none;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.4rem;
+      position: absolute;
+      top: calc(100% + 0.8rem);
+      left: 0;
+      right: 0;
+      padding: 1rem;
+      border-radius: 2.4rem;
+      background: rgba($card-color, 0.94);
+      border: 1px solid rgba($white-color, 0.12);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+
+      a {
+        display: block;
+        padding: 1.2rem;
+        font-size: 1.4rem;
+        letter-spacing: 0.1rem;
+      }
+    }
+  }
+
+  &.is-open &__links {
+    @include respond(phone) {
+      display: flex;
+    }
+  }
+}
+
+// Scroll-linked section seams & entrance depth
+#about,
+#projects,
+#contact {
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: min(84rem, 92%);
+    height: 2px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba($primary-color, 0.85),
+      transparent
+    );
+    transform: translateX(-50%) scaleX(calc(0.15 + var(--seam, 0.4) * 0.85));
+    opacity: calc(0.15 + var(--seam, 0.4) * 0.85);
+    pointer-events: none;
+    z-index: 2;
+    will-change: transform, opacity;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    opacity: calc(0.12 + var(--reveal, 1) * 0.88);
+    transform: translate3d(0, calc((1 - var(--reveal, 1)) * 7rem), 0)
+      scale(calc(0.94 + var(--reveal, 1) * 0.06));
+    transform-origin: center top;
+    will-change: transform, opacity;
+  }
+}
+
+#about::after,
+#projects::after {
+  content: "";
+  position: absolute;
+  top: -12rem;
+  left: 50%;
+  width: min(82rem, 92vw);
+  height: 26rem;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    ellipse at center,
+    rgba($primary-color, 0.18),
+    transparent 70%
+  );
+  opacity: calc(var(--seam, 0) * 0.95);
+  pointer-events: none;
+  z-index: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #about,
+  #projects,
+  #contact {
+    &::before {
+      transform: translateX(-50%) scaleX(1);
+      opacity: 0.7;
+    }
+
+    .container {
+      opacity: 1;
+      transform: none;
+      will-change: auto;
+    }
+  }
+}

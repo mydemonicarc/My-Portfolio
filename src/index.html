@@ -1,0 +1,513 @@
+
+<!DOCTYPE html>
+<html lang="en" class="sr">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="shortcut icon" type="image/png" href="assets/favicon.png" />
+
+    <title>Geetika Panda | AI/ML &amp; Software Developer</title>
+    <meta
+      name="keywords"
+      content="Geetika Panda, AI, ML, Java, Python, developer, portfolio"
+    />
+    <meta
+      name="description"
+      content="Geetika Panda | AI/ML and Software Developer, B.Tech CST at NIST University"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
+    />
+    <link rel="stylesheet" href="styles.scss" />
+    <script
+      defer
+      src="https://unpkg.com/scrollreveal@4.0.0/dist/scrollreveal.min.js"
+    ></script>
+  </head>
+
+  <body>
+    <div id="top"></div>
+
+    <!-- Scroll progress bar -->
+    <div class="scroll-progress" id="scroll-progress"></div>
+
+    <!-- **** Navbar **** -->
+    <nav class="site-nav">
+      <div class="site-nav__inner">
+        <a class="site-nav__logo" href="#top">GP.</a>
+        <button
+          class="site-nav__toggle"
+          type="button"
+          aria-label="Toggle menu"
+          aria-expanded="false"
+        >
+          <i class="fa fa-bars"></i>
+        </button>
+        <ul class="site-nav__links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+    <!-- /END Navbar -->
+
+    <!-- **** Hero Section **** -->
+    <section id="hero" class="jumbotron">
+      <div class="container">
+        <h1 class="hero-title load-hidden">
+          Hi, my name is <span class="text-color-main">Geetika Panda</span>
+          <br />
+          I'm a
+          <span class="typed"
+            ><span id="typed-text"></span
+            ><span class="typed__cursor"></span
+          ></span>
+        </h1>
+        <p class="hero-cta load-hidden">
+          <a rel="noreferrer" class="cta-btn cta-btn--hero" href="#projects"
+            >View Projects</a
+          >
+          <a
+            rel="noreferrer"
+            class="cta-btn cta-btn--resume"
+            href="assets/resume.pdf"
+            download="Geetika_Panda_Resume.pdf"
+            >Download Resume</a
+          >
+        </p>
+      </div>
+      <a class="hero-scroll" href="#about" aria-label="Scroll to About">
+        <i class="fa fa-angle-down fa-2x" aria-hidden="true"></i>
+      </a>
+    </section>
+    <!-- /END Hero Section -->
+
+    <!-- **** About Section **** -->
+    <section id="about">
+      <div class="container">
+        <h2 class="section-title load-hidden">About me</h2>
+        <div class="row about-wrapper">
+          <div class="col-md-6 col-sm-12">
+            <div class="about-wrapper__image load-hidden">
+              <div class="about-photo-stage">
+                <div class="about-photo-glow" aria-hidden="true"></div>
+                <div class="about-photo-orbit" aria-hidden="true"></div>
+                <div
+                  class="about-photo-frame js-tilt"
+                  data-tilt
+                  data-tilt-max="8"
+                  data-tilt-speed="450"
+                  data-tilt-glare="true"
+                  data-tilt-max-glare="0.25"
+                >
+                  <img
+                    alt="Geetika Panda"
+                    class="img-fluid"
+                    height="auto"
+                    width="300px"
+                    src="assets/profile.jpg"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-sm-12">
+            <div class="about-wrapper__info load-hidden">
+              <p class="about-wrapper__info-text">
+                I'm a final-year B.Tech student in Computer Science &amp;
+                Technology at NIST University . I mainly code in Java
+                and Python, and I enjoy building AI/ML projects that solve real
+                problems, from farming to developer credibility.
+              </p>
+              <p class="about-wrapper__info-text">
+                This summer I worked as a research intern at NIT Patna, building
+                a CNN that classifies Alzheimer's stages from MRI scans. 
+              </p>
+              <span class="d-flex mt-3">
+                <a
+                  rel="noreferrer"
+                  target="_blank"
+                  class="cta-btn cta-btn--resume"
+                  href="assets/resume.pdf"
+                >
+                  View Resume
+                </a>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- /END About Section -->
+
+    <!-- **** Projects Section **** -->
+    <section id="projects">
+      <div class="container">
+        <div class="project-wrapper">
+          <h2 class="section-title dark-blue-text">Projects</h2>
+
+          <!-- Project 1: Credex.io -->
+          <div class="row">
+            <div class="col-lg-4 col-sm-12">
+              <div class="project-wrapper__text load-hidden">
+                <h3 class="project-wrapper__text-title">Credex.io</h3>
+                <div>
+                  <p class="mb-4">
+                    A developer credibility scoring platform that unifies
+                    activity across GitHub, LinkedIn and coding platforms into
+                    one verifiable score, replacing self-reported resume claims.
+                  </p>
+                </div>
+                <div class="tech-tags">
+                  <span class="load-hidden">Python</span>
+                  <span class="load-hidden">Resume Parsing</span>
+                  <span class="load-hidden">Scoring</span>
+                </div>
+                <a
+                  rel="noreferrer"
+                  target="_blank"
+                  class="cta-btn cta-btn--hero"
+                  href="#!"
+                >
+                  See Live
+                </a>
+                <a
+                  rel="noreferrer"
+                  target="_blank"
+                  class="cta-btn text-color-main"
+                  href="#!"
+                >
+                  Source Code
+                </a>
+              </div>
+            </div>
+            <div class="col-lg-8 col-sm-12">
+              <div class="project-wrapper__image load-hidden">
+                <a rel="noreferrer" href="#!" target="_blank">
+                  <div
+                    data-tilt
+                    data-tilt-max="4"
+                    data-tilt-glare="true"
+                    data-tilt-max-glare="0.5"
+                    class="thumbnail rounded js-tilt"
+                  >
+                    <img
+                      alt="Credex.io"
+                      class="img-fluid"
+                      src="assets/credex.jpg"
+                    />
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+          <!-- /END Project -->
+
+          <!-- Project 2: AVANI -->
+          <div class="row">
+            <div class="col-lg-4 col-sm-12">
+              <div class="project-wrapper__text load-hidden">
+                <h3 class="project-wrapper__text-title">AVANI</h3>
+                <div>
+                  <p class="mb-4">
+                    A crop recommendation system that analyses soil nutrients
+                    and weather data to suggest the best crops, built to improve
+                    smallholder farming decisions. Presented at SIH 2025
+                    (Agriculture, Food Tech &amp; Rural Development).
+                  </p>
+                </div>
+                <div class="tech-tags">
+                  <span class="load-hidden">Machine Learning</span>
+                  <span class="load-hidden">Agriculture</span>
+                  <span class="load-hidden">SIH 2025</span>
+                </div>
+                <a
+                  rel="noreferrer"
+                  target="_blank"
+                  class="cta-btn cta-btn--hero"
+                  href="#!"
+                >
+                  Source Code
+                </a>
+              </div>
+            </div>
+            <div class="col-lg-8 col-sm-12">
+              <div class="project-wrapper__image load-hidden">
+                <a rel="noreferrer" href="#!" target="_blank">
+                  <div
+                    data-tilt
+                    data-tilt-max="4"
+                    data-tilt-glare="true"
+                    data-tilt-max-glare="0.5"
+                    class="thumbnail rounded js-tilt"
+                  >
+                    <img
+                      alt="AVANI"
+                      class="img-fluid"
+                      src="assets/avani.jpg"
+                    />
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+          <!-- /END Project -->
+
+          <!-- Project 3: PDF Lens -->
+          <div class="row">
+            <div class="col-lg-4 col-sm-12">
+              <div class="project-wrapper__text load-hidden">
+                <h3 class="project-wrapper__text-title">PDF Lens</h3>
+                <div>
+                  <p class="mb-4">
+                    A command-line RAG tool built with Node.js and LangChain. It
+                    chunks and embeds a PDF, retrieves only the relevant
+                    sections, then queries the Gemini API to answer your
+                    questions.
+                  </p>
+                </div>
+                <div class="tech-tags">
+                  <span class="load-hidden">Node.js</span>
+                  <span class="load-hidden">LangChain</span>
+                  <span class="load-hidden">Gemini API</span>
+                  <span class="load-hidden">RAG</span>
+                </div>
+                <a
+                  rel="noreferrer"
+                  target="_blank"
+                  class="cta-btn cta-btn--hero"
+                  href="#!"
+                >
+                  Source Code
+                </a>
+              </div>
+            </div>
+            <div class="col-lg-8 col-sm-12">
+              <div class="project-wrapper__image load-hidden">
+                <a rel="noreferrer" href="#!" target="_blank">
+                  <div
+                    data-tilt
+                    data-tilt-max="4"
+                    data-tilt-glare="true"
+                    data-tilt-max-glare="0.5"
+                    class="thumbnail rounded js-tilt"
+                  >
+                    <img
+                      alt="PDF Lens"
+                      class="img-fluid"
+                      src="assets/pdflens.jpg"
+                    />
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+          <!-- /END Project -->
+
+          <!-- Project 4: Alzheimer's CNN -->
+          <div class="row">
+            <div class="col-lg-4 col-sm-12">
+              <div class="project-wrapper__text load-hidden">
+                <h3 class="project-wrapper__text-title">
+                  Alzheimer's MRI Classifier
+                </h3>
+                <div>
+                  <p class="mb-4">
+                    A CNN that classifies stages of Alzheimer's disease from MRI
+                    scans, trained on two datasets. Reached 86% test accuracy,
+                    built during my research internship at NIT Patna.
+                  </p>
+                </div>
+                <div class="tech-tags">
+                  <span class="load-hidden">CNN</span>
+                  <span class="load-hidden">Image Classification</span>
+                  <span class="load-hidden">86% Accuracy</span>
+                </div>
+                <a
+                  rel="noreferrer"
+                  target="_blank"
+                  class="cta-btn cta-btn--hero"
+                  href="#!"
+                >
+                  Source Code
+                </a>
+              </div>
+            </div>
+            <div class="col-lg-8 col-sm-12">
+              <div class="project-wrapper__image load-hidden">
+                <a rel="noreferrer" href="#!" target="_blank">
+                  <div
+                    data-tilt
+                    data-tilt-max="4"
+                    data-tilt-glare="true"
+                    data-tilt-max-glare="0.5"
+                    class="thumbnail rounded js-tilt"
+                  >
+                    <img
+                      alt="Alzheimer's MRI Classifier"
+                      class="img-fluid"
+                      src="assets/alzheimers.jpg"
+                    />
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+          <!-- /END Project -->
+        </div>
+      </div>
+    </section>
+    <!-- /END Projects Section -->
+
+    <!-- **** Contact Section **** -->
+    <section id="contact">
+      <div class="container">
+        <h2 class="section-title">Contact</h2>
+
+        <div class="contact-wrapper load-hidden">
+          <p class="contact-wrapper__text">
+            Open to internships and collaborations in AI/ML and software
+            development. Let's build something together!
+          </p>
+        </div>
+
+        <div class="contact-layout">
+          <div class="contact-stage">
+            <div class="contact-glow contact-glow--one" aria-hidden="true"></div>
+            <div class="contact-glow contact-glow--two" aria-hidden="true"></div>
+
+            <div class="contact-form-wrap load-hidden">
+              <h3 class="contact-form-wrap__title">Send me a message</h3>
+              <form
+                id="contact-form"
+                class="contact-form"
+                data-to="geetikapanda4@gmail.com"
+              >
+                <div class="contact-form__row">
+                  <div>
+                    <label for="cf-name">Name</label>
+                    <input
+                      id="cf-name"
+                      name="name"
+                      type="text"
+                      placeholder="Your name"
+                      autocomplete="name"
+                      required
+                    />
+                  </div>
+                  <div>
+                    <label for="cf-email">Email</label>
+                    <input
+                      id="cf-email"
+                      name="email"
+                      type="email"
+                      placeholder="you@example.com"
+                      autocomplete="email"
+                      required
+                    />
+                  </div>
+                </div>
+                <label for="cf-message">Message</label>
+                <textarea
+                  id="cf-message"
+                  name="message"
+                  placeholder="Hi Creator, I'd like to talk about..."
+                  required
+                ></textarea>
+                <button type="submit" class="contact-form__submit">
+                  Send message
+                </button>
+                <p
+                  class="contact-form__note"
+                  id="form-note"
+                  aria-live="polite"
+                >
+                  This opens your email app with the message ready to send.
+                </p>
+              </form>
+            </div>
+          </div>
+
+          <div class="contact-rail" aria-label="Direct contact links">
+            <button
+              type="button"
+              class="contact-logo load-hidden"
+              id="copy-email"
+              data-email="geetikapanda4@gmail.com"
+              aria-label="Copy email address geetikapanda4@gmail.com"
+            >
+              <i class="fa fa-envelope" aria-hidden="true"></i>
+              <span class="contact-logo__tooltip" aria-live="polite"
+                >geetikapanda4@gmail.com</span
+              >
+            </button>
+
+            <a
+              class="contact-logo load-hidden"
+              href="tel:+918917200716"
+              aria-label="Phone: +91 8917200716"
+            >
+              <i class="fa fa-phone" aria-hidden="true"></i>
+              <span class="contact-logo__tooltip">+91 8917200716</span>
+            </a>
+
+            <a
+              class="contact-logo load-hidden"
+              rel="noreferrer"
+              target="_blank"
+              href="https://www.linkedin.com/in/geetika-panda-b82745346"
+              aria-label="LinkedIn"
+            >
+              <i class="fa fa-linkedin" aria-hidden="true"></i>
+              <span class="contact-logo__tooltip">LinkedIn</span>
+            </a>
+
+            <a
+              class="contact-logo load-hidden"
+              rel="noreferrer"
+              target="_blank"
+              href="https://github.com/mydemonicarc"
+              aria-label="GitHub (mydemonicarc)"
+            >
+              <i class="fa fa-github" aria-hidden="true"></i>
+              <span class="contact-logo__tooltip">GitHub</span>
+            </a>
+
+            <div
+              class="contact-logo contact-logo--info load-hidden"
+              tabindex="0"
+              aria-label="Location: Berhampur, Odisha"
+            >
+              <i class="fa fa-map-marker" aria-hidden="true"></i>
+              <span class="contact-logo__tooltip">Berhampur, Odisha</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- /END Contact Section -->
+
+    <!-- **** Footer Section **** -->
+    <footer class="footer navbar-static-bottom">
+      <div class="container">
+        <a
+          rel="noreferrer"
+          href="#top"
+          class="back-to-top"
+          aria-label="Back to top"
+        >
+          <i class="fa fa-angle-up" aria-hidden="true"></i>
+        </a>
+
+        <p class="footer__text">© 2026 Geetika Panda</p>
+      </div>
+    </footer>
+    <!-- /END Footer Section -->
+
+    <script defer type="module" src="index.js"></script>
+  </body>
+</html>

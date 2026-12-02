@@ -1,0 +1,252 @@
+#about {
+  background: linear-gradient(
+    180deg,
+    $bg-color 0%,
+    $card-color 14rem,
+    $card-color calc(100% - 14rem),
+    $bg-color 100%
+  );
+  color: $text-light;
+  height: 100%;
+  padding-top: 8rem;
+  padding-bottom: 10rem;
+
+  .about-wrapper {
+    @include respond(phone) {
+      padding-bottom: 5rem;
+    }
+
+    > .col-md-6:first-child {
+      transform: translate3d(0, calc(var(--shift, 0) * -2.6rem), 0);
+      will-change: transform;
+
+      @include respond(tab-port-sm) {
+        transform: none;
+      }
+    }
+
+    > .col-md-6:last-child {
+      transform: translate3d(0, calc(var(--shift, 0) * 2.2rem), 0);
+      will-change: transform;
+
+      @include respond(tab-port-sm) {
+        transform: none;
+      }
+    }
+
+    &__image {
+      display: flex;
+      height: 100%;
+      align-items: center;
+      justify-content: center;
+
+      .about-photo-stage {
+        position: relative;
+        display: inline-block;
+        animation: aboutFloat 6s ease-in-out infinite;
+      }
+
+      .about-photo-glow {
+        position: absolute;
+        inset: -2.8rem;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle at 35% 30%,
+          rgba($primary-color, 0.36),
+          rgba($secondary-color, 0.3) 55%,
+          transparent 75%
+        );
+        filter: blur(42px);
+        pointer-events: none;
+        z-index: 0;
+        animation: aboutGlowPulse 7s ease-in-out infinite alternate;
+        transition: opacity 0.4s ease, transform 0.4s ease;
+      }
+
+      .about-photo-orbit {
+        position: absolute;
+        inset: -0.4rem;
+        border-radius: 2.7rem;
+        padding: 2px;
+        overflow: hidden;
+        -webkit-mask: linear-gradient(#fff 0 0) content-box,
+          linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        pointer-events: none;
+        z-index: 0;
+        opacity: 0.75;
+        transition: opacity 0.4s ease;
+
+        &::before {
+          content: "";
+          position: absolute;
+          left: 50%;
+          top: 50%;
+          width: 180%;
+          aspect-ratio: 1;
+          background: conic-gradient(
+            from 0deg,
+            transparent 0deg,
+            rgba($primary-color, 0.75) 55deg,
+            transparent 120deg,
+            transparent 200deg,
+            rgba($secondary-color, 0.6) 260deg,
+            transparent 320deg
+          );
+          transform: translate(-50%, -50%) rotate(0deg);
+          animation: aboutOrbitSpin 8s linear infinite;
+        }
+      }
+
+      .about-photo-frame {
+        position: relative;
+        z-index: 1;
+        overflow: hidden;
+        padding: 1.4rem;
+        border-radius: 2.4rem;
+        background: rgba($card-color, 0.45);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border: 1px solid rgba($white-color, 0.14);
+        box-shadow: 0 22px 54px rgba(0, 0, 0, 0.48),
+          inset 0 1px 0 rgba($white-color, 0.14);
+        transform-style: preserve-3d;
+        transition: box-shadow 0.4s ease, border-color 0.4s ease;
+
+        &::after {
+          content: "";
+          position: absolute;
+          top: -20%;
+          left: -80%;
+          width: 55%;
+          height: 140%;
+          background: linear-gradient(
+            115deg,
+            transparent,
+            rgba($white-color, 0.16),
+            transparent
+          );
+          transform: skewX(-18deg);
+          pointer-events: none;
+          transition: left 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        img {
+          display: block;
+          border-radius: 1.6rem;
+          border: 1px solid rgba($white-color, 0.08);
+          transform: translateZ(18px);
+        }
+
+        &:hover {
+          border-color: rgba($primary-color, 0.55);
+          box-shadow: 0 26px 60px rgba(0, 0, 0, 0.55),
+            0 0 38px rgba($primary-color, 0.22),
+            inset 0 1px 0 rgba($white-color, 0.2);
+
+          &::after {
+            left: 135%;
+          }
+        }
+      }
+
+      .about-photo-stage:hover .about-photo-orbit {
+        opacity: 1;
+      }
+
+      @include respond(tab-land) {
+        height: 100%;
+      }
+      @include respond(tab-port-sm) {
+        padding-bottom: 6.4rem;
+      }
+    }
+
+    &__info {
+      display: flex;
+      height: 100%;
+      justify-content: center;
+      flex-direction: column;
+
+      @include respond(tab-port-sm) {
+        align-items: center;
+      }
+
+      &-text {
+        text-align: left;
+
+        @include respond(tab-port) {
+          text-align: left;
+        }
+        @include respond(tab-port-sm) {
+          text-align: center;
+        }
+
+        &--important {
+          background: darken($secondary-color, 1%);
+          display: inline-block;
+          font-style: italic;
+          padding: 0 0.3rem;
+          margin: 0.3rem 0;
+          line-height: 1.6;
+
+          @include respond(phone) {
+            display: inline;
+            margin: 0;
+            padding: 0;
+            background: transparent;
+            font-style: normal;
+          }
+        }
+      }
+    }
+  }
+}
+
+@keyframes aboutFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-1rem);
+  }
+}
+
+@keyframes aboutGlowPulse {
+  0% {
+    opacity: 0.72;
+    transform: scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes aboutOrbitSpin {
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #about .about-wrapper > .col-md-6 {
+    transform: none;
+    will-change: auto;
+  }
+
+  #about .about-wrapper__image .about-photo-stage,
+  #about .about-wrapper__image .about-photo-glow,
+  #about .about-wrapper__image .about-photo-orbit::before {
+    animation: none;
+  }
+
+  #about .about-wrapper__image .about-photo-frame,
+  #about .about-wrapper__image .about-photo-frame::after,
+  #about .about-wrapper__image .about-photo-glow,
+  #about .about-wrapper__image .about-photo-orbit {
+    transition: none;
+  }
+}

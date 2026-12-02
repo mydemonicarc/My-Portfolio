@@ -1,0 +1,149 @@
+#projects {
+  background-color: $bg-color;
+  color: $text-light;
+  padding-top: 8rem;
+
+  .project-wrapper {
+    margin-bottom: 4rem;
+
+    @include respond(phone) {
+      margin-bottom: 0rem;
+    }
+
+    // Each project is a card: scroll-driven focus + lifts and glows on hover
+    .row {
+      align-items: center;
+      margin: 0 0 6rem 0;
+      padding: 2.4rem 1.2rem;
+      border-radius: 2.4rem;
+      background: rgba($card-color, 0.35);
+      border: 1px solid
+        rgba($primary-color, calc(0.14 + var(--card-focus, 0) * 0.32));
+      box-shadow: 0 14px 40px rgba(0, 0, 0, calc(0.2 + var(--card-focus, 0) * 0.2)),
+        0 0 36px rgba($primary-color, calc(var(--card-focus, 0) * 0.14));
+      opacity: calc(0.28 + var(--card-enter, 1) * 0.72);
+      transform: translate3d(0, calc((1 - var(--card-enter, 1)) * 4.5rem), 0)
+        scale(calc(0.93 + var(--card-enter, 1) * 0.07));
+      transition: box-shadow 0.35s ease, border-color 0.35s ease;
+      will-change: transform, opacity;
+
+      > .col-lg-4 {
+        transform: translate3d(0, calc(var(--card-shift, 0) * 1.8rem), 0);
+
+        @include respond(tab-land) {
+          transform: none;
+        }
+      }
+
+      > .col-lg-8 {
+        transform: translate3d(0, calc(var(--card-shift, 0) * -2.2rem), 0);
+
+        @include respond(tab-land) {
+          transform: none;
+        }
+      }
+
+      &:hover {
+        border-color: rgba($primary-color, 0.7);
+        box-shadow: 0 20px 52px rgba(0, 0, 0, 0.48),
+          0 0 36px rgba($primary-color, 0.2);
+      }
+
+      @include respond(phone) {
+        margin-bottom: 3rem;
+        padding: 1.6rem 0.4rem;
+      }
+    }
+
+    &__text {
+      text-align: left;
+
+      @include respond(phone) {
+        margin-bottom: 2.5rem !important;
+      }
+      @include respond(tab-land) {
+        margin-bottom: 4.8rem;
+      }
+
+      &-title {
+        font-weight: bold;
+        margin-bottom: 1.8rem;
+        font-size: $mid-font-size;
+
+        @include respond(phone) {
+          font-size: 2rem;
+        }
+      }
+
+      & p > a {
+        color: $primary-color;
+      }
+    }
+
+    // Tech stack chips
+    .tech-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-bottom: 2.4rem;
+
+      span {
+        padding: 0.4rem 1.2rem;
+        border-radius: 3rem;
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: $primary-color;
+        background: rgba($primary-color, 0.1);
+        border: 1px solid rgba($primary-color, 0.3);
+        transition: background 0.3s ease, transform 0.3s ease;
+
+        &:hover {
+          background: rgba($primary-color, 0.22);
+          transform: translateY(-2px);
+        }
+      }
+    }
+
+    &__image {
+      width: 90%;
+      margin: 0 auto;
+
+      @include respond(tab-land) {
+        width: 100%;
+        margin: 0;
+      }
+
+      & .thumbnail {
+        background-color: $card-color;
+        border: 1px solid $border-color;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+        transition: 0.5s transform cubic-bezier(0.155, 1.105, 0.295, 1.12),
+          0.5s box-shadow,
+          0.5s -webkit-transform cubic-bezier(0.155, 1.105, 0.295, 1.12);
+
+        @include respond(phone) {
+          box-shadow: none;
+          margin-bottom: 3.2rem;
+        }
+      }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #projects .project-wrapper .row {
+    opacity: 1;
+    transform: none;
+    will-change: auto;
+    transition: none;
+
+    > .col-lg-4,
+    > .col-lg-8 {
+      transform: none;
+    }
+  }
+
+  #projects .project-wrapper .tech-tags span {
+    transition: none;
+  }
+}

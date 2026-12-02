@@ -1,0 +1,43 @@
+.footer {
+  background-color: $bg-color;
+  border-top: 1px solid rgba($white-color, 0.08);
+  color: $white-color;
+  padding: 2.8rem 0;
+
+  .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.2rem;
+  }
+
+  &__text {
+    margin: 0;
+    color: rgba($text-light, 0.5);
+    font-size: 1.3rem;
+  }
+}
+
+.back-to-top {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  background: rgba($card-color, 0.5);
+  border: 1px solid rgba($white-color, 0.1);
+  color: $text-light;
+  transition: transform 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+
+  i {
+    font-size: 2rem;
+    line-height: 1;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    color: $primary-color;
+    border-color: rgba($primary-color, 0.5);
+  }
+}
